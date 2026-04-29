@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiwi — Product Marketing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2EDE3;
+    --paper-deep: #EAE3D4;
+    --ink: #14110D;
+    --ink-soft: #3A352C;
+    --ink-faint: #8A8174;
+    --rule: #2A251D;
+    --accent: #B8531A;
+    --accent-deep: #8A3D11;
+    --highlight: #E8DCC4;
+    --serif: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+    --sans: 'Manrope', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --cn: 'Noto Serif SC', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* paper texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(184,83,26,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(20,17,13,0.03) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: multiply;
+    opacity: 0.6;
+  }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 3; }
+
+  /* ─────── NAV ─────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 20px 48px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    z-index: 100;
+    background: rgba(242, 237, 227, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(20, 17, 13, 0.08);
+  }
+  nav .mark {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-style: italic;
+  }
+  nav .links {
+    display: flex; gap: 32px;
+    font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.12em;
+  }
+  nav .links a { color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+  nav .links a:hover { color: var(--accent); }
+  @media (max-width: 720px) {
+    nav { padding: 16px 24px; }
+    nav .links { display: none; }
+  }
+
+  /* ─────── HERO ─────── */
+  .hero {
+    padding: 180px 0 120px;
+    position: relative;
+  }
+  .hero .meta-row {
+    display: flex; gap: 40px;
+    font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ink-faint);
+    margin-bottom: 48px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero .meta-row span:first-child { color: var(--accent); font-weight: 500; }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(52px, 9vw, 128px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero .cn-tag {
+    font-family: var(--cn);
+    font-size: clamp(20px, 2.2vw, 28px);
+    color: var(--ink-soft);
+    margin-bottom: 56px;
+    letter-spacing: 0.05em;
+    font-weight: 400;
+  }
+  .hero .lede {
+    max-width: 720px;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    font-weight: 300;
+    margin-bottom: 48px;
+  }
+  .hero .lede strong { color: var(--ink); font-weight: 600; }
+  .hero .pillars {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+  .hero .pillars .p {
+    font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ink-faint);
+  }
+  .hero .pillars .p strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 24px;
+    text-transform: none; letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-top: 8px;
+    font-weight: 400;
+  }
+  @media (max-width: 720px) {
+    .hero { padding: 140px 0 80px; }
+    .hero .pillars { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .hero .meta-row { flex-wrap: wrap; gap: 16px; }
+  }
+
+  /* ─────── SECTION HEAD ─────── */
+  .section-head {
+    display: flex; align-items: baseline; gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    margin-bottom: 64px;
+  }
+  .section-head .num {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--accent); letter-spacing: 0.12em;
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 64px);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .section-head h2 em { font-style: italic; }
+
+  /* ─────── CASE STUDIES ─────── */
+  section { padding: 80px 0; position: relative; }
+
+  .case {
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr;
+    gap: 48px;
+    padding: 64px 0;
+    border-top: 1px solid rgba(20, 17, 13, 0.15);
+  }
+  .case:first-of-type { border-top-color: var(--rule); }
+
+  .case .col-num {
+    font-family: var(--serif);
+    font-size: 88px;
+    line-height: 1;
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .case .col-meta {
+    font-family: var(--mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--ink-faint);
+  }
+  .case .col-meta .label {
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: block;
+    font-weight: 500;
+  }
+  .case .col-meta dl { margin-top: 24px; }
+  .case .col-meta dt {
+    color: var(--ink-faint);
+    margin-top: 16px;
+    margin-bottom: 4px;
+  }
+  .case .col-meta dd {
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+
+  .case .col-body h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  .case .col-body h3 em { font-style: italic; color: var(--accent); }
+  .case .col-body .standfirst {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+  .case .col-body p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .case .col-body p strong { color: var(--ink); font-weight: 600; }
+
+  .shipped {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px dashed rgba(20,17,13,0.2);
+  }
+  .shipped .h {
+    font-family: var(--mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .shipped ul { list-style: none; }
+  .shipped li {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    padding: 6px 0 6px 18px;
+    position: relative;
+  }
+  .shipped li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--mono);
+  }
+
+  @media (max-width: 960px) {
+    .case { grid-template-columns: 1fr; gap: 24px; padding: 48px 0; }
+    .case .col-num { font-size: 64px; }
+  }
+
+  /* ─────── PULL QUOTE ─────── */
+  .pull {
+    margin: 80px 0;
+    padding: 48px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+  .pull blockquote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.2;
+    max-width: 900px;
+    margin: 0 auto;
+    letter-spacing: -0.01em;
+  }
+  .pull blockquote::before { content: """; color: var(--accent); margin-right: 4px; }
+  .pull blockquote::after { content: """; color: var(--accent); margin-left: 4px; }
+
+  /* ─────── CAPABILITIES MATRIX ─────── */
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  .matrix .cell {
+    padding: 32px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: rgba(232, 220, 196, 0.2);
+  }
+  .matrix .cell .tag {
+    font-family: var(--mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .matrix .cell h4 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .matrix .cell p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 720px) {
+    .matrix { grid-template-columns: 1fr; }
+  }
+
+  /* ─────── WHY PLAUD ─────── */
+  .why {
+    background: var(--ink);
+    color: var(--paper);
+    margin: 80px -48px 0;
+    padding: 96px 48px;
+    position: relative;
+  }
+  .why .wrap { max-width: 1184px; margin: 0 auto; padding: 0; }
+  .why .section-head { border-top-color: rgba(242,237,227,0.2); }
+  .why .section-head h2 { color: var(--paper); }
+  .why .section-head .num { color: #E8A678; }
+  .why .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 32px;
+  }
+  .why .col h4 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 28px;
+    margin-bottom: 16px;
+    color: #E8A678;
+  }
+  .why .col p {
+    color: rgba(242,237,227,0.85);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .why .col p strong { color: var(--paper); }
+  .why .map {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(242,237,227,0.2);
+  }
+  .why .map .h {
+    font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: #E8A678;
+    margin-bottom: 24px;
+  }
+  .why .map table { width: 100%; border-collapse: collapse; }
+  .why .map td {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(242,237,227,0.1);
+    vertical-align: top;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .why .map td:first-child {
+    width: 42%;
+    color: #E8A678;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-right: 32px;
+  }
+  .why .map td:last-child { color: rgba(242,237,227,0.9); }
+
+  @media (max-width: 720px) {
+    .why { margin: 60px -24px 0; padding: 64px 24px; }
+    .why .grid { grid-template-columns: 1fr; gap: 32px; }
+    .why .map td:first-child { width: 100%; display: block; padding-bottom: 4px; }
+    .why .map td:last-child { display: block; padding-top: 0; padding-bottom: 16px; }
+    .why .map td { border: none; padding: 4px 0; }
+    .why .map tr { display: block; padding: 12px 0; border-bottom: 1px solid rgba(242,237,227,0.1); }
+  }
+
+  /* ─────── FOOTER ─────── */
+  footer {
+    padding: 96px 0 64px;
+    text-align: center;
+    position: relative;
+  }
+  footer .cn {
+    font-family: var(--cn);
+    font-size: 18px;
+    color: var(--ink-faint);
+    margin-bottom: 16px;
+  }
+  footer h3 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  footer .lede {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  footer .contact {
+    display: inline-flex; gap: 24px;
+    font-family: var(--mono); font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  footer .contact a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 4px;
+    transition: color 0.2s;
+  }
+  footer .contact a:hover { color: var(--accent); }
+  footer .colophon {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(20,17,13,0.15);
+    font-family: var(--mono); font-size: 10px;
+    color: var(--ink-faint);
+    text-transform: uppercase; letter-spacing: 0.12em;
+    display: flex; justify-content: space-between;
+  }
+  @media (max-width: 720px) {
+    footer .contact { flex-direction: column; gap: 12px; }
+    footer .colophon { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  /* ─────── ANIMATIONS ─────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero h1, .hero .cn-tag, .hero .lede, .hero .pillars {
+    animation: fadeUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .hero .meta-row { animation: fadeUp 0.8s ease backwards; }
+  .hero h1 { animation-delay: 0.1s; }
+  .hero .cn-tag { animation-delay: 0.25s; }
+  .hero .lede { animation-delay: 0.4s; }
+  .hero .pillars { animation-delay: 0.55s; }
+
+  /* in-view reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="mark">Tiwi</div>
+  <div class="links">
+    <a href="#work">Work</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#plaud">Plaud</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="meta-row">
+      <span>Portfolio · 2026</span>
+      <span>Product Marketing</span>
+      <span>Hardware × Software × AI</span>
+      <span>Singapore / Hong Kong</span>
+    </div>
+    <h1>
+      I make<br>
+      complex products<br>
+      <em>feel inevitable.</em>
+    </h1>
+    <div class="cn-tag">让复杂的产品 — 显得理所当然。</div>
+    <p class="lede">
+      Five years building product marketing for hardware-software platforms across APAC. I translate technical capability into <strong>user benefit</strong>, ship launch-ready content across channels, and build messaging that holds up from the homepage to the sales deck to the in-app onboarding screen.
+    </p>
+    <div class="pillars">
+      <div class="p">Positioning<strong>Message house & value props</strong></div>
+      <div class="p">Storytelling<strong>Hero workflows & demo narratives</strong></div>
+      <div class="p">Execution<strong>PDP, decks, copy, briefs</strong></div>
+      <div class="p">Bilingual<strong>EN · 中文</strong></div>
+    </div>
+  </header>
+
+  <!-- SELECTED WORK -->
+  <section id="work">
+    <div class="section-head">
+      <span class="num">§ 01</span>
+      <h2>Selected <em>work</em></h2>
+    </div>
+
+    <!-- CASE 01 -->
+    <article class="case reveal">
+      <div class="col-num">01</div>
+      <div class="col-meta">
+        <span class="label">— Hardware × Software Launch</span>
+        <p>A software-only point-of-sale platform that turned any Android or iOS phone into a full payment terminal — launched simultaneously across two APAC markets.</p>
+        <dl>
+          <dt>Role</dt>
+          <dd>Marketing & CRM Lead — owned end-to-end launch</dd>
+          <dt>Stack</dt>
+          <dd>Product · Risk · Engineering · Creative · Sales · Regional ops</dd>
+          <dt>Markets</dt>
+          <dd>Hong Kong, Singapore</dd>
+        </dl>
+      </div>
+      <div class="col-body">
+        <h3>Turning a phone into a <em>terminal</em> — without making it sound like software.</h3>
+        <p class="standfirst">
+          The product was technical: contactless payment acceptance on consumer hardware, settled the next day, with thirty-four payment methods supported. The challenge was telling that story to a taxi driver, a delivery rider, a hawker — people who don't read whitepapers.
+        </p>
+        <p>
+          I authored the four-pillar message house — <strong>Fast · Affordable · Trusted · Flexible</strong> — and worked the value proposition all the way down to segment-level demo narratives. Taxi drivers heard one story (<em>"Can I pay by card?" — a question you used to dread</em>). Hawkers heard another. The hero workflow was the same; the language wasn't.
+        </p>
+        <p>
+          Built the launch playbook end-to-end: pre-launch dependencies across Product and Risk, day-zero content sequencing, post-launch CRM. Kept Product unblocked, kept Marketing ready to ship the moment the build cleared.
+        </p>
+        <div class="shipped">
+          <div class="h">— Shipped</div>
+          <ul>
+            <li>Product deck (15 slides) — feature-by-feature, screen-by-screen, replacing the need to open Figma</li>
+            <li>Launch playbook — ~80 line items across 6 workstreams, owner-tagged, blocker-flagged</li>
+            <li>Webpage copy + segment-specific landing variants (taxi, delivery, tutor, hawker, gig)</li>
+            <li>Sales enablement deck and FAQ for regional team training</li>
+            <li>Configurable surcharge feature framing — used Sinek's WHY/HOW/WHAT to surface positioning gaps before build</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 02 -->
+    <article class="case reveal">
+      <div class="col-num">02</div>
+      <div class="col-meta">
+        <span class="label">— Pricing & Competitive Positioning</span>
+        <p>Singapore market entry into a category dominated by three established competitors. Built the rate card, the methodology, and the executive narrative around it.</p>
+        <dl>
+          <dt>Role</dt>
+          <dd>Pricing & GTM lead</dd>
+          <dt>Audience</dt>
+          <dd>CEO, regional advisor, Finance</dd>
+          <dt>Output</dt>
+          <dd>Rate card · methodology doc · executive brief</dd>
+        </dl>
+      </div>
+      <div class="col-body">
+        <h3>Thirty bps below the leader. Ninety below the laggard. <em>Deliberate.</em></h3>
+        <p class="standfirst">
+          Most pricing exercises hand the CEO a spreadsheet and hope. I handed him a story: where we sit relative to each competitor, why we sit there, and what we're choosing to lose by sitting there.
+        </p>
+        <p>
+          Built the rate card category-by-category — F&B sharpest because that's where the leader competes hardest, General matched-not-undercut because it's a provisional catch-all not a sales lead, alternative payment rail at half the card rate because the underlying interbank cost <strong>actually is</strong> half. Each rate had a sentence behind it.
+        </p>
+        <p>
+          The methodology doc was the asset that mattered. It meant the next person to look at the file — Finance, the regional advisor, a future hire — could understand the logic without me in the room.
+        </p>
+        <div class="shipped">
+          <div class="h">— Shipped</div>
+          <ul>
+            <li>Multi-tab pricing model with HK→SG method mapping</li>
+            <li>Methodology notes tab — bp-by-bp rationale per category</li>
+            <li>Executive email brief — 4 flagged points sequenced for impatient readers</li>
+            <li>Pricing-page copy for the SG website</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 03 -->
+    <article class="case reveal">
+      <div class="col-num">03</div>
+      <div class="col-meta">
+        <span class="label">— Bilingual Brand System</span>
+        <p>Two double-sided A5 brochures for SME merchants in Singapore. EN primary, Simplified Chinese secondary. Everything from palette to bleed.</p>
+        <dl>
+          <dt>Role</dt>
+          <dd>Brief author, copywriter</dd>
+          <dt>Languages</dt>
+          <dd>English · 简体中文</dd>
+          <dt>Format</dt>
+          <dd>Print-ready · 300 DPI · CMYK · 3mm bleed</dd>
+        </dl>
+      </div>
+      <div class="col-body">
+        <h3>A design brief specific enough that the <em>designer didn't have to ask.</em></h3>
+        <p class="standfirst">
+          The fastest way to ship premium-quality content is to give whoever's executing the spec they need in one read. No back-and-forth, no "what font again?", no "what's the brand blue?".
+        </p>
+        <p>
+          Wrote the full production brief — eleven-shade colour palette with hex codes and intended usage, dual typography system (a sans for English, a CJK serif for Chinese, sized to read in parallel), panel-by-panel copy in both languages, decorative system spec'd, print logistics included.
+        </p>
+        <p>
+          The headline was <strong>"Your Business, Running Effortlessly"</strong> — paired with <strong>「让生意，运转无忧」</strong>. Not a translation. A re-write that landed the same way in Mandarin.
+        </p>
+        <div class="shipped">
+          <div class="h">— Shipped</div>
+          <ul>
+            <li>2× double-sided A5 brochures (4 panels each)</li>
+            <li>Full bilingual copy — EN primary, SC secondary, parallel typography</li>
+            <li>Production brief: palette, typography, layout, print specs</li>
+            <li>Adapted same system into in-app onboarding strings</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 04 -->
+    <article class="case reveal">
+      <div class="col-num">04</div>
+      <div class="col-meta">
+        <span class="label">— Viral Loop Product Spec</span>
+        <p>Unify a legacy B2B agent referral structure with a new B2C consumer track ("$X for you, $X for them") — across 11 markets, 9 currencies, with FX, fraud, and tax compliance baked in.</p>
+        <dl>
+          <dt>Role</dt>
+          <dd>PMM-as-product-author — spec'd it before engineering scoped it</dd>
+          <dt>Length</dt>
+          <dd>16 sections · phased rollout plan</dd>
+          <dt>Cross-functional</dt>
+          <dd>Product · Risk · Finance · Legal · Eng · Marketing</dd>
+        </dl>
+      </div>
+      <div class="col-body">
+        <h3>Most referral programs are launched. <em>This one was specified.</em></h3>
+        <p class="standfirst">
+          The hard part wasn't the offer — it was making one attribution model serve a B2B agent earning monthly residuals and a freelancer earning a one-off bonus on first transaction, in eleven currencies, without breaking either.
+        </p>
+        <p>
+          Authored the full product spec: data model, attribution rules, fraud guards (dedupe, clawback windows, minimum-transaction floors), multi-currency rollout with rounding philosophy explicitly chosen over strict FX parity, US 1099 cumulative tracker, IDR optics flag for marketing copy.
+        </p>
+        <p>
+          Closed with a 14-row open-questions matrix mapping each unresolved decision to its decision-owner. The CEO sign-off meeting was forty minutes instead of three weeks of Slack threads.
+        </p>
+        <div class="shipped">
+          <div class="h">— Shipped</div>
+          <ul>
+            <li>Product spec — 16 sections, executable by engineering without further input</li>
+            <li>Referral UX flow: invite screen variants, viral-loop hook, timeline copy</li>
+            <li>11-market currency config with rounding rationale</li>
+            <li>Phased release plan — HK B2C first, multi-currency second, B2B unification third</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 05 -->
+    <article class="case reveal">
+      <div class="col-num">05</div>
+      <div class="col-meta">
+        <span class="label">— Feature Positioning</span>
+        <p>A new merchant-facing feature where the WHY hadn't been clearly framed by leadership. The build was about to start.</p>
+        <dl>
+          <dt>Role</dt>
+          <dd>Positioning lead</dd>
+          <dt>Framework</dt>
+          <dd>Sinek's Why / How / What</dd>
+          <dt>Outcome</dt>
+          <dd>Resolved 3 ambiguities pre-build</dd>
+        </dl>
+      </div>
+      <div class="col-body">
+        <h3>The fastest way to fix bad copy is to <em>not write it yet.</em></h3>
+        <p class="standfirst">
+          Marketing was about to be handed a feature with three different possible value props depending on who you asked. So I asked the question backwards.
+        </p>
+        <p>
+          Ran the feature through Why / How / What. The WHAT was perfect — nine rate options, real-time payout preview, default at 3.5%. The HOW was clear. The WHY collapsed into three forks: was this a <strong>retention</strong> tool, a <strong>positioning</strong> tool, or a <strong>customer-side</strong> normalisation play? Each one led to different ad copy, different onboarding flows, different metrics.
+        </p>
+        <p>
+          Wrote three tightly-scoped questions for the founder. Got answers in one reply. Marketing wrote one set of copy instead of three.
+        </p>
+        <div class="shipped">
+          <div class="h">— Shipped</div>
+          <ul>
+            <li>Positioning teardown using Sinek's framework</li>
+            <li>3-question founder brief that resolved all ambiguity in one round</li>
+            <li>Final feature copy: in-product UI, FAQ, sales talking points</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <div class="pull">
+    <blockquote>
+      Every spec, every benefit, every line of in-product copy — it all goes through the same filter. <em>Would a real user, in a hurry, get it?</em>
+    </blockquote>
+  </div>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities">
+    <div class="section-head">
+      <span class="num">§ 02</span>
+      <h2>How I <em>work</em></h2>
+    </div>
+    <div class="matrix">
+      <div class="cell">
+        <div class="tag">— 01 Messaging</div>
+        <h4>Message houses, value props, hero workflows</h4>
+        <p>Translate technical specs into benefit-led messaging. Pillar architecture down to channel-level execution. Comfortable working from product roadmap or from a half-formed founder brief.</p>
+      </div>
+      <div class="cell">
+        <div class="tag">— 02 Content</div>
+        <h4>Production-ready writing across surfaces</h4>
+        <p>Landing pages, PDP and listing copy, onboarding strings, comparison content, FAQs, blog, video scripts, campaign copy. Bilingual — EN primary, SC native-quality.</p>
+      </div>
+      <div class="cell">
+        <div class="tag">— 03 Launch</div>
+        <h4>Cross-functional launch ownership</h4>
+        <p>From launch brief and messaging kit through rollout plans and post-launch lifecycle. Used to keeping Product, Creative, Sales, Support and regional teams aligned across time zones.</p>
+      </div>
+      <div class="cell">
+        <div class="tag">— 04 Enablement</div>
+        <h4>Sales & internal training assets</h4>
+        <p>Enablement decks, internal briefs, talk-tracks, demo narratives. Build artefacts the regional team can pick up cold and use without back-channel context.</p>
+      </div>
+      <div class="cell">
+        <div class="tag">— 05 Insight</div>
+        <h4>Competitive intel & user feedback synthesis</h4>
+        <p>Pricing teardowns, competitive positioning maps, segment-level pain mapping. Translate signal into messaging change rather than slide-ware.</p>
+      </div>
+      <div class="cell">
+        <div class="tag">— 06 AI tooling</div>
+        <h4>AI-native production workflow</h4>
+        <p>LLMs for content scaffolding and competitive intel synthesis; n8n + Creatomate pipelines explored for video automation; comfortable specifying AI features in product context.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- WHY PLAUD -->
+<section class="why" id="plaud">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">§ 03</span>
+      <h2>Why <em>Plaud</em></h2>
+    </div>
+    <div class="grid">
+      <div class="col">
+        <h4>The shape of the problem is familiar.</h4>
+        <p>
+          A device that captures, software that processes, AI that interprets — three layers, one user benefit. The hard part isn't building it. The hard part is making a knowledge worker, in a hurry, understand why it changes their day.
+        </p>
+        <p>
+          That's the same shape as the hardware-software product I've spent the last two years on. Specs nobody asked for, benefits everybody recognises. The translation layer in between is the work.
+        </p>
+      </div>
+      <div class="col">
+        <h4>What I'd bring in the first 90 days.</h4>
+        <p>
+          A re-audit of the message house against the current product surface — Plaud Intelligence, Plaud Developer, Plaud for Teams each have distinct buyers and the messaging needs to flex without fragmenting.
+        </p>
+        <p>
+          A structured library of hero workflows by segment, mapped to the assets that already exist and the ones that don't. Bilingual EN/Mandarin from day one — not as translation, but as parallel native voice.
+        </p>
+      </div>
+    </div>
+    <div class="map">
+      <div class="h">— Plaud JD, mapped to my work</div>
+      <table>
+        <tr>
+          <td>"Translate hardware + AI capabilities into clear user value"</td>
+          <td>Two years doing exactly this for a hardware-software payments platform — segment-specific benefit narratives over technical feature dumps.</td>
+        </tr>
+        <tr>
+          <td>"Define hero workflows that unify device, software, and AI"</td>
+          <td>Authored hero workflows for a unified app + terminal + risk-engine product across five user segments.</td>
+        </tr>
+        <tr>
+          <td>"Launch briefs, messaging kits, FAQs, rollout plans"</td>
+          <td>Shipped this exact stack for a multi-market hardware-software launch — see Case 01.</td>
+        </tr>
+        <tr>
+          <td>"Mandarin proficiency a plus"</td>
+          <td>Native bilingual content production — see Case 03.</td>
+        </tr>
+        <tr>
+          <td>"Cross-functional with Product, AI, Creative, Marketing"</td>
+          <td>Day-job condition for the past five years across HK and SG.</td>
+        </tr>
+        <tr>
+          <td>"Good at using AI tools to improve work efficiency"</td>
+          <td>LLM-native workflow for content drafting, competitive synthesis, spec authoring.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="cn">联系我</div>
+    <h3>Let's talk.</h3>
+    <p class="lede">
+      Open to senior PMM roles in AI, productivity tech, and consumer hardware. Based in Singapore, work fluently across HK / SG / regional APAC. Available for a conversation in EN or 中文.
+    </p>
+    <div class="contact">
+      <a href="mailto:hello@example.com">Email</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Download CV</a>
+    </div>
+    <div class="colophon">
+      <span>© Tiwi · 2026</span>
+      <span>Set in Instrument Serif · Manrope · Noto Serif SC</span>
+      <span>Built with care</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
